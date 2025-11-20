@@ -1,23 +1,37 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import Login from './components/Login';
+import Dashboard from './components/Dashboard';
+import Matriculas from './components/Matriculas';
 import './App.css';
 
 function App() {
+  const [currentView, setCurrentView] = useState('login');
+  const [user, setUser] = useState(null);
+
+  const handleLogin = (userData) => {
+    setUser(userData);
+    setCurrentView('dashboard');
+  };
+
+  const handleNavigate = (view) => {
+    setCurrentView(view);
+  };
+
+  const handleLogout = async () => {
+  await authAPI.logout();
+  setUser(null);
+  setCurrentView('login');
+};
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {currentView === 'login' && <Login onLogin={handleLogin} />}
+      {currentView === 'dashboard' && (
+        <Dashboard user={user} onNavigate={handleNavigate} onLogout={handleLogout} />
+      )}
+      {currentView === 'matriculas' && (
+        <Matriculas user={user} onNavigate={handleNavigate} />
+      )}
     </div>
   );
 }
