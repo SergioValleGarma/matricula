@@ -4,7 +4,7 @@ import axios from 'axios';
 const API_BASE_URL = 'http://localhost:7069/api';
 
 // Configurar axios para SSO - CONEXIÓN REAL AL SERVICIO SSO
-const SSO_BASE_URL = 'https://localhost:7072/api'; 
+const SSO_BASE_URL = 'http://localhost:7072/api'; 
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -42,7 +42,7 @@ export const authAPI = {
     try {
       console.log('🔐 Iniciando sesión con SSO...');
       const response = await ssoApi.post('/auth/login', {
-        username: credentials.email, // El SSO espera "username"
+        username: credentials.email,
         password: credentials.password
       });
       
@@ -67,7 +67,7 @@ export const authAPI = {
     try {
       console.log('📝 Registrando usuario con SSO...');
       const response = await ssoApi.post('/auth/register', {
-        username: userData.email.split('@')[0], // Generar username del email
+        username: userData.email.split('@')[0],
         email: userData.email,
         password: userData.password,
         firstName: userData.nombre,
@@ -206,7 +206,7 @@ export const matriculaAPI = {
       return response.data;
     } catch (error) {
       console.error('❌ Error cargando matrículas desde backend:', error);
-      return []; // Retorna array vacío si hay error
+      return [];
     }
   },
 
@@ -242,7 +242,7 @@ export const verificarConexionSSO = async () => {
   } catch (error) {
     return { 
       conectado: false, 
-      mensaje: 'No se pudo conectar al SSO. Verifica que esté ejecutándose en https://localhost:7072' 
+      mensaje: 'No se pudo conectar al SSO. Verifica que esté ejecutándose en http://localhost:7072' 
     };
   }
 };

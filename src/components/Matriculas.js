@@ -15,12 +15,7 @@ const Matriculas = ({ user, onNavigate }) => {
     metodoPago: 'EFECTIVO'
   });
 
-  useEffect(() => {
-    verificarConexion();
-    cargarEstudiantes();
-    cargarMatriculas();
-  }, []);
-
+  // FUNCIÓN ÚNICA - eliminar cualquier otra definición duplicada
   const cargarMatriculas = async () => {
     try {
       const datosMatriculas = await matriculaAPI.listar();
@@ -30,7 +25,13 @@ const Matriculas = ({ user, onNavigate }) => {
       // Si hay error, la lista queda vacía
     }
   };
-  
+
+  useEffect(() => {
+    verificarConexion();
+    cargarEstudiantes();
+    cargarMatriculas(); // Llamar la función aquí
+  }, []);
+
   const verificarConexion = async () => {
     const status = await verificarConexionBackend();
     setConexionStatus(status);
@@ -57,6 +58,7 @@ const Matriculas = ({ user, onNavigate }) => {
     }
   };
 
+  // Resto del código permanece igual...
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
